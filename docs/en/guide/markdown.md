@@ -159,6 +159,72 @@ A [list of all emojis](https://github.com/mdit-plugins/mdit-plugins/blob/main/pa
 
 Rendering of the TOC can be configured using the `markdown.toc` option.
 
+## Overview
+
+`[[overview]]` renders a grid of link cards for the current page's sidebar children, which is handy on index pages of a section.
+
+**Input**
+
+```md
+[[overview]]
+```
+
+**Output**
+
+<VPOverview :items="[
+  { text: 'Getting Started', link: '/guide/getting-started', description: 'Install VitePress and set up a project' },
+  { text: 'Routing', link: '/guide/routing', description: 'How files map to URLs' },
+  { text: 'Deploy', link: '/guide/deploy', description: 'Ship your site to production' }
+]" />
+
+The items are taken from the [sidebar](../reference/default-theme-sidebar):
+
+- If the current page's sidebar item has `items`, those are shown.
+- Otherwise the whole sidebar is shown, without the current page. Nested groups get a sub-heading each, and those appear in the outline.
+
+Add a `description` to sidebar items to show it under the card title.
+
+The token accepts these attributes:
+
+| Attribute | Default | Description |
+| --- | --- | --- |
+| `link` | current page | Use the sidebar item with this link as the root |
+| `depth` | `2` | Number of levels to render, counting the root. `1` renders a flat grid without sub-headings |
+| `level` | `2` | Heading level of the group sub-headings |
+| `exclude` | | Comma-separated links to leave out |
+
+```md
+[[overview link="/guide/basics/" depth=1 exclude="/guide/basics/legacy"]]
+```
+
+### Custom Items
+
+`[[overview]]` is shorthand for the `<VPOverview />` component of the default theme, which is registered globally. Pass `items` to render any part of your config:
+
+```md
+<script setup>
+import { useData } from 'vitepress'
+
+const { theme } = useData()
+</script>
+
+<VPOverview :items="theme.sidebar['/guide/'][1].items" />
+```
+
+`VPOverview` takes the same props as the token attributes, and `exclude` also accepts an array. The syntax can be configured or turned off with the `markdown.overview` option:
+
+```ts
+export default defineConfig({
+  markdown: {
+    // set defaults for every [[overview]] token
+    overview: { depth: 1, level: 3 }
+    // or set to `false` to disable the syntax
+  }
+})
+```
+
+Custom themes that don't extend the default theme can register their own component named `VPOverview`, or set `markdown.overview.component` to the name of a different one.
+
 ## Custom Containers
 
 Custom containers can be defined by their types, titles, and contents.

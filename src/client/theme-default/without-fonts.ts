@@ -11,6 +11,7 @@ import './styles/components/vp-sponsor.css'
 import type { Theme } from 'vitepress'
 
 import VPBadge from './components/VPBadge.vue'
+import VPOverview from './components/VPOverview.vue'
 import Layout from './Layout.vue'
 
 export { default as VPBadge } from './components/VPBadge.vue'
@@ -25,6 +26,7 @@ export { default as VPIcon } from './components/VPIcon.vue'
 export { default as VPImage } from './components/VPImage.vue'
 export { default as VPLink } from './components/VPLink.vue'
 export { default as VPNavBarSearch } from './components/VPNavBarSearch.vue'
+export { default as VPOverview } from './components/VPOverview.vue'
 export { default as VPSocialLink } from './components/VPSocialLink.vue'
 export { default as VPSocialLinks } from './components/VPSocialLinks.vue'
 export { default as VPSponsors } from './components/VPSponsors.vue'
@@ -39,6 +41,7 @@ const theme: Theme = {
   Layout,
   enhanceApp: ({ app }) => {
     app.component('Badge', VPBadge)
+    app.component('VPOverview', VPOverview)
   }
 }
 

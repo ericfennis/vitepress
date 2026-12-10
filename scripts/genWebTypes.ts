@@ -68,6 +68,45 @@ const webTypes = {
                 'Content displayed inside the badge. Takes precedence over the `text` prop.'
             }
           ]
+        },
+        {
+          name: 'VPOverview',
+          source: { module: 'vitepress/theme', symbol: 'VPOverview' },
+          description:
+            'Renders link cards for sidebar items, by default the children of the current page. Available when using the default theme.',
+          'doc-url': 'https://vitepress.dev/guide/markdown#overview',
+          props: [
+            {
+              name: 'items',
+              description:
+                'Sidebar items to render instead of looking them up in the sidebar.',
+              type: 'DefaultTheme.SidebarItem[]'
+            },
+            {
+              name: 'link',
+              description: 'Use the sidebar item with this link as the root.',
+              type: 'string'
+            },
+            {
+              name: 'depth',
+              description:
+                'Number of levels to render, counting the root. `1` renders a flat grid.',
+              type: ['number', 'string'],
+              default: '2'
+            },
+            {
+              name: 'level',
+              description: 'Heading level of the group sub-headings.',
+              type: ['number', 'string'],
+              default: '2'
+            },
+            {
+              name: 'exclude',
+              description:
+                'Links to leave out, as an array or a comma-separated string.',
+              type: ['string', 'string[]']
+            }
+          ]
         }
       ]
     }

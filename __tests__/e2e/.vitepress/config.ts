@@ -177,6 +177,30 @@ const sidebar: DefaultTheme.Config['sidebar'] = {
       ]
     }
   ],
+  '/overview/': [
+    {
+      items: [
+        { text: 'Overview', link: '/overview/' },
+        {
+          text: 'Getting Started',
+          link: '/overview/getting-started',
+          description: 'Start here'
+        }
+      ]
+    },
+    {
+      text: 'Basics',
+      link: '/overview/basics/',
+      items: [
+        {
+          text: 'Color',
+          link: '/overview/basics/color',
+          description: 'Adjust the color'
+        },
+        { text: 'Size', link: '/overview/basics/size' }
+      ]
+    }
+  ],
   '/multi-sidebar/': [
     {
       text: 'Multi Sidebar',

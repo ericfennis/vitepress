@@ -117,6 +117,89 @@ export function hasActiveLink(
   return false
 }
 
+export interface OverviewOptions {
+  /**
+   * Use the sidebar item with this link as the root instead of the item that
+   * matches the current page.
+   */
+  link?: string
+  /**
+   * Links to leave out of the overview.
+   */
+  exclude?: string[]
+}
+
+/**
+ * Resolve the sidebar items an overview should render for the given page.
+ *
+ * - The sidebar item matching `options.link`, or else the current page, is
+ *   looked up. If it has children, those are returned.
+ * - Otherwise the whole sidebar is returned.
+ *
+ * The current page and any `options.exclude` links are always removed.
+ */
+export function getOverviewItems(
+  sidebar: SidebarItem[],
+  path: string,
+  options: OverviewOptions = {}
+): SidebarItem[] {
+  const target = options.link ?? path
+  const match = findSidebarItem(sidebar, target)
+  const items = match?.items?.length ? match.items : sidebar
+  return filterOverviewItems(items, [path, ...(options.exclude ?? [])])
+}
+
+/**
+ * Remove items whose link matches one of `excluded`, and groups left empty.
+ */
+export function filterOverviewItems(
+  items: SidebarItem[],
+  excluded: string[]
+): SidebarItem[] {
+  const result: SidebarItem[] = []
+  for (const item of items) {
+    if (
+      item.link &&
+      !item.items?.length &&
+      excluded.some((path) => matchesLink(path, item.link!))
+    ) {
+      continue
+    }
+    if (item.items) {
+      const children = filterOverviewItems(item.items, excluded)
+      if (!children.length && !item.link) continue
+      result.push({ ...item, items: children })
+    } else {
+      result.push(item)
+    }
+  }
+  return result
+}
+
+function findSidebarItem(
+  items: SidebarItem[],
+  path: string
+): SidebarItem | undefined {
+  for (const item of items) {
+    if (item.link && matchesLink(path, item.link)) return item
+    if (item.items) {
+      const found = findSidebarItem(item.items, path)
+      if (found) return found
+    }
+  }
+}
+
+function matchesLink(path: string, link: string): boolean {
+  return isActive(path.replace(/^\/+/, ''), '', link, false, true)
+}
+
+/**
+ * Apply each item's `base` to its own and its children's links.
+ */
+export function resolveSidebarItems(items: SidebarItem[]): SidebarItem[] {
+  return addBase(items)
+}
+
 function addBase(items: SidebarItem[], _base?: string): SidebarItem[] {
   return [...items].map((_item) => {
     const item = { ..._item }

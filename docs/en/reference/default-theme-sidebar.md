@@ -97,6 +97,30 @@ export default {
 }
 ```
 
+## Item Descriptions
+
+Items can have a `description`. The sidebar doesn't show it, but it is shown under the title of each card that [`[[overview]]`](../guide/markdown#overview) renders.
+
+```js
+export default {
+  themeConfig: {
+    sidebar: [
+      {
+        text: 'Guide',
+        link: '/guide/',
+        items: [
+          {
+            text: 'Getting Started',
+            link: '/guide/getting-started',
+            description: 'Install and set up your first project'
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Multiple Sidebars
 
 You may show different sidebar depending on the page path. For example, as shown on this site, you might want to create a separate sections of content in your documentation like "Guide" page and "Config" page.

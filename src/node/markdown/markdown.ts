@@ -60,6 +60,7 @@ import {
 } from './plugins/include'
 import { lineNumberPlugin } from './plugins/lineNumbers'
 import { linkPlugin } from './plugins/link'
+import { overviewPlugin, type OverviewPluginOptions } from './plugins/overview'
 import { preWrapperPlugin } from './plugins/preWrapper'
 import { restoreEntities } from './plugins/restoreEntities'
 import {
@@ -279,6 +280,12 @@ export interface MarkdownOptions extends MarkdownItAsyncOptions {
    * @see https://github.com/mdit-vue/mdit-vue/tree/main/packages/plugin-toc
    */
   toc?: TocPluginOptions | boolean
+  /**
+   * Options for the `[[overview]]` syntax, which renders link cards for the
+   * current page's sidebar children. Set to `false` to disable it.
+   * @see https://vitepress.dev/guide/markdown#overview
+   */
+  overview?: OverviewPluginOptions | boolean
   /**
    * Math support.
    *
@@ -575,6 +582,9 @@ export async function createMarkdownRenderer(
         return tocOptions?.format?.(title) ?? title
       }
     })
+  }
+  if (options.overview !== false) {
+    overviewPlugin(md, normalizePluginOptions(options.overview))
   }
   // applied after anchor/title so its finalize rule runs once their rules
   // have extracted the plain resolved text; its main rule is anchored right

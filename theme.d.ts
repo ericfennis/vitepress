@@ -28,6 +28,7 @@ export declare const VPIcon: typeof import('./dist/client/theme-default/componen
 export declare const VPImage: typeof import('./dist/client/theme-default/components/VPImage.vue').default
 export declare const VPLink: typeof import('./dist/client/theme-default/components/VPLink.vue').default
 export declare const VPNavBarSearch: typeof import('./dist/client/theme-default/components/VPNavBarSearch.vue').default
+export declare const VPOverview: typeof import('./dist/client/theme-default/components/VPOverview.vue').default
 export declare const VPSocialLink: typeof import('./dist/client/theme-default/components/VPSocialLink.vue').default
 export declare const VPSocialLinks: typeof import('./dist/client/theme-default/components/VPSocialLinks.vue').default
 export declare const VPSponsors: typeof import('./dist/client/theme-default/components/VPSponsors.vue').default
@@ -39,5 +40,6 @@ export declare const VPTeamPageTitle: typeof import('./dist/client/theme-default
 declare module 'vue' {
   interface GlobalComponents {
     Badge: typeof VPBadge
+    VPOverview: typeof VPOverview
   }
 }

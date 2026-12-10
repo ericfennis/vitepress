@@ -1,7 +1,10 @@
 import {
+  filterOverviewItems,
   getFlatSideBarLinks,
+  getOverviewItems,
   getSidebar,
-  hasActiveLink
+  hasActiveLink,
+  resolveSidebarItems
 } from 'client/theme-default/support/sidebar'
 
 describe('client/theme-default/support/sidebar', () => {
@@ -213,6 +216,89 @@ describe('client/theme-default/support/sidebar', () => {
       expect(hasActiveLink('active-1', '', item)).toBe(true)
       expect(hasActiveLink('active-3', '', item)).toBe(true)
       expect(hasActiveLink('inactive', '', item)).toBe(false)
+    })
+  })
+
+  describe('getOverviewItems', () => {
+    const sidebar = [
+      {
+        items: [
+          { text: 'Overview', link: '/guide/' },
+          { text: 'Getting started', link: '/guide/getting-started' }
+        ]
+      },
+      {
+        text: 'Basics',
+        link: '/guide/basics/',
+        items: [
+          { text: 'Color', link: '/guide/basics/color', description: 'Colors' },
+          { text: 'Size', link: '/guide/basics/size' }
+        ]
+      }
+    ]
+
+    test('returns the children of the current page item', () => {
+      expect(getOverviewItems(sidebar, 'guide/basics/index.md')).toEqual([
+        { text: 'Color', link: '/guide/basics/color', description: 'Colors' },
+        { text: 'Size', link: '/guide/basics/size' }
+      ])
+    })
+
+    test('falls back to the whole sidebar minus the current page', () => {
+      expect(getOverviewItems(sidebar, 'guide/index.md')).toEqual([
+        {
+          items: [{ text: 'Getting started', link: '/guide/getting-started' }]
+        },
+        sidebar[1]
+      ])
+    })
+
+    test('uses `link` as the root', () => {
+      expect(
+        getOverviewItems(sidebar, 'guide/index.md', { link: '/guide/basics/' })
+      ).toEqual(sidebar[1].items)
+    })
+
+    test('leaves out excluded links and empty groups', () => {
+      expect(
+        getOverviewItems(sidebar, 'guide/index.md', {
+          exclude: ['/guide/getting-started', '/guide/basics/size']
+        })
+      ).toEqual([
+        {
+          text: 'Basics',
+          link: '/guide/basics/',
+          items: [
+            {
+              text: 'Color',
+              link: '/guide/basics/color',
+              description: 'Colors'
+            }
+          ]
+        }
+      ])
+    })
+
+    test('matches links with extensions and hashes', () => {
+      expect(
+        filterOverviewItems(
+          [
+            { text: 'A', link: '/a.md' },
+            { text: 'B', link: '/b#c' }
+          ],
+          ['a.html', '/b']
+        )
+      ).toEqual([])
+    })
+
+    test('applies item base to custom items', () => {
+      expect(
+        resolveSidebarItems([
+          { text: 'G', base: '/guide/', items: [{ text: 'A', link: '/a' }] }
+        ])
+      ).toEqual([
+        { text: 'G', base: '/guide/', items: [{ text: 'A', link: '/guide/a' }] }
+      ])
     })
   })
 })

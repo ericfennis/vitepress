@@ -70,6 +70,15 @@ describe('node/markdown/markdown', () => {
       expect(disabled).toContain('[[toc]]')
     })
 
+    test('overview', async () => {
+      const src = '# Title\n\n[[overview]]'
+      expect(await render(src)).toContain('<VPOverview />')
+
+      const disabled = await render(src, { overview: false })
+      expect(disabled).not.toContain('<VPOverview')
+      expect(disabled).toContain('[[overview]]')
+    })
+
     test('preWrapper', async () => {
       const src = '```js\nconst a = 1\n```'
       const enabled = await render(src)

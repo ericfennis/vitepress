@@ -293,6 +293,12 @@ export namespace DefaultTheme {
     link?: string
 
     /**
+     * A short description of the item. It is not shown in the sidebar, but
+     * is used by the `[[overview]]` cards.
+     */
+    description?: string
+
+    /**
      * The children of the item.
      */
     items?: SidebarItem[]
