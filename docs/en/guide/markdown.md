@@ -182,7 +182,9 @@ const { theme } = useData()
 The items are taken from the [sidebar](../reference/default-theme-sidebar):
 
 - If the current page's sidebar item has `items`, those are shown.
-- Otherwise the whole sidebar is shown, without the current page. Nested groups get a sub-heading each, and those appear in the outline.
+- Otherwise the whole sidebar is shown, without the current page.
+
+Items with children always show their children rather than a card of their own. Nested groups get a sub-heading each, and those appear in the outline.
 
 Add a `description` to sidebar items to show it under the card title.
 
@@ -191,7 +193,7 @@ The token accepts these attributes:
 | Attribute | Default | Description |
 | --- | --- | --- |
 | `link` | current page | Use the sidebar item with this link as the root |
-| `depth` | `2` | Number of levels to render, counting the root. `1` renders a flat grid without sub-headings |
+| `depth` | `2` | Number of levels with sub-headings, counting the root. Deeper groups show their children in the same grid, so `1` renders one flat grid |
 | `level` | `2` | Heading level of the group sub-headings |
 | `exclude` | | Comma-separated links to leave out |
 

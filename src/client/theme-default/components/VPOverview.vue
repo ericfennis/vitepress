@@ -30,8 +30,9 @@ const props = defineProps<{
    */
   link?: string
   /**
-   * Number of nested group levels to render, counting the root. `1` renders
-   * a flat grid without group sub-headings.
+   * Number of nested group levels rendered with sub-headings, counting the
+   * root. Deeper groups show their children in the same grid. `1` renders a
+   * flat grid without sub-headings.
    */
   depth?: number | string
   /**
@@ -112,9 +113,8 @@ const sections = computed(() => {
         })
         walk(item.items, depthLeft - 1, headingLevel + 1)
         result.push({ cards: [] })
-      } else if (item.link) {
-        addCard(item)
       } else {
+        // past the depth limit, a group shows its children in place of itself
         walk(item.items, depthLeft, headingLevel)
       }
     }

@@ -197,7 +197,14 @@ const sidebar: DefaultTheme.Config['sidebar'] = {
           link: '/overview/basics/color',
           description: 'Adjust the color'
         },
-        { text: 'Size', link: '/overview/basics/size' }
+        { text: 'Size', link: '/overview/basics/size' },
+        {
+          text: 'Advanced',
+          link: '/overview/basics/advanced/',
+          items: [
+            { text: 'Theming', link: '/overview/basics/advanced/theming' }
+          ]
+        }
       ]
     }
   ],
