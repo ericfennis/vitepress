@@ -165,7 +165,7 @@ Rendering of the TOC can be configured using the `markdown.toc` option.
 
 **Input**
 
-```md
+```
 [[overview]]
 ```
 
@@ -193,7 +193,7 @@ The token accepts these attributes:
 | `level` | `2` | Heading level of the group sub-headings |
 | `exclude` | | Comma-separated links to leave out |
 
-```md
+```
 [[overview link="/guide/basics/" depth=1 exclude="/guide/basics/legacy"]]
 ```
 
