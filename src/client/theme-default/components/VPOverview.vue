@@ -10,7 +10,7 @@ import {
   resolveSidebarItems,
   type OverviewItemsInput
 } from '../support/sidebar'
-import VPLink from './VPLink.vue'
+import VPLinkCard from './VPLinkCard.vue'
 
 type SidebarItem = DefaultTheme.SidebarItem
 
@@ -152,18 +152,15 @@ function slugify(text: string): string {
         >&#8203;</a>
       </component>
       <div v-if="section.cards.length" class="grid">
-        <VPLink
+        <VPLinkCard
           v-for="item in section.cards"
           :key="item.link"
-          class="card"
-          :href="item.link"
+          :href="item.link!"
+          :title="item.text!"
+          :description="item.description"
           :target="item.target"
           :rel="item.rel"
-          no-icon
-        >
-          <span class="title" v-html="item.text" />
-          <span v-if="item.description" class="description" v-html="item.description" />
-        </VPLink>
+        />
       </div>
     </template>
   </div>
@@ -179,63 +176,5 @@ function slugify(text: string): string {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 16px;
   margin: 16px 0;
-}
-
-.card {
-  display: block;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  padding: 11px 16px 13px;
-  height: 100%;
-  text-decoration: none;
-  transition:
-    border-color 0.25s,
-    background-color 0.25s,
-    box-shadow 0.25s;
-}
-
-.card:hover,
-.card:focus-visible {
-  border-color: var(--vp-c-brand-1);
-  box-shadow: var(--vp-shadow-2);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
-}
-
-.title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  line-height: 20px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--vp-c-brand-1);
-}
-
-.title::after {
-  content: '\2192';
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity 0.25s,
-    transform 0.25s;
-}
-
-.card:hover .title::after,
-.card:focus-visible .title::after {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.description {
-  display: block;
-  margin-top: 2px;
-  line-height: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
 }
 </style>

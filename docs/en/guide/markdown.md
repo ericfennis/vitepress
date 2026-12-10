@@ -198,7 +198,7 @@ The token accepts these attributes:
 | `exclude` | | Comma-separated links to leave out |
 
 ```
-[[overview link="/guide/basics/" depth=1 exclude="/guide/basics/legacy"]]
+[[overview link="/guide/" depth=1 exclude="/guide/deploy"]]
 ```
 
 ### Custom Items

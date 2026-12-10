@@ -228,19 +228,27 @@ describe('client/theme-default/support/sidebar', () => {
         ]
       },
       {
-        text: 'Basics',
-        link: '/guide/basics/',
+        text: 'Concepts',
+        link: '/guide/concepts/',
         items: [
-          { text: 'Color', link: '/guide/basics/color', description: 'Colors' },
-          { text: 'Size', link: '/guide/basics/size' }
+          {
+            text: 'Routing',
+            link: '/guide/concepts/routing',
+            description: 'How files map to URLs'
+          },
+          { text: 'Deploy', link: '/guide/concepts/deploy' }
         ]
       }
     ]
 
     test('returns the children of the current page item', () => {
-      expect(getOverviewItems(sidebar, 'guide/basics/index.md')).toEqual([
-        { text: 'Color', link: '/guide/basics/color', description: 'Colors' },
-        { text: 'Size', link: '/guide/basics/size' }
+      expect(getOverviewItems(sidebar, 'guide/concepts/index.md')).toEqual([
+        {
+          text: 'Routing',
+          link: '/guide/concepts/routing',
+          description: 'How files map to URLs'
+        },
+        { text: 'Deploy', link: '/guide/concepts/deploy' }
       ])
     })
 
@@ -255,24 +263,26 @@ describe('client/theme-default/support/sidebar', () => {
 
     test('uses `link` as the root', () => {
       expect(
-        getOverviewItems(sidebar, 'guide/index.md', { link: '/guide/basics/' })
+        getOverviewItems(sidebar, 'guide/index.md', {
+          link: '/guide/concepts/'
+        })
       ).toEqual(sidebar[1].items)
     })
 
     test('leaves out excluded links and empty groups', () => {
       expect(
         getOverviewItems(sidebar, 'guide/index.md', {
-          exclude: ['/guide/getting-started', '/guide/basics/size']
+          exclude: ['/guide/getting-started', '/guide/concepts/deploy']
         })
       ).toEqual([
         {
-          text: 'Basics',
-          link: '/guide/basics/',
+          text: 'Concepts',
+          link: '/guide/concepts/',
           items: [
             {
-              text: 'Color',
-              link: '/guide/basics/color',
-              description: 'Colors'
+              text: 'Routing',
+              link: '/guide/concepts/routing',
+              description: 'How files map to URLs'
             }
           ]
         }

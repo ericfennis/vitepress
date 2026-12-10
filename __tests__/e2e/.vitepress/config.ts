@@ -189,20 +189,20 @@ const sidebar: DefaultTheme.Config['sidebar'] = {
       ]
     },
     {
-      text: 'Basics',
-      link: '/overview/basics/',
+      text: 'Concepts',
+      link: '/overview/concepts/',
       items: [
         {
-          text: 'Color',
-          link: '/overview/basics/color',
-          description: 'Adjust the color'
+          text: 'Routing',
+          link: '/overview/concepts/routing',
+          description: 'How files map to URLs'
         },
-        { text: 'Size', link: '/overview/basics/size' },
+        { text: 'Deploy', link: '/overview/concepts/deploy' },
         {
           text: 'Advanced',
-          link: '/overview/basics/advanced/',
+          link: '/overview/concepts/advanced/',
           items: [
-            { text: 'Theming', link: '/overview/basics/advanced/theming' }
+            { text: 'Theming', link: '/overview/concepts/advanced/theming' }
           ]
         }
       ]

@@ -27,6 +27,7 @@ export declare const VPHomeSponsors: typeof import('./dist/client/theme-default/
 export declare const VPIcon: typeof import('./dist/client/theme-default/components/VPIcon.vue').default
 export declare const VPImage: typeof import('./dist/client/theme-default/components/VPImage.vue').default
 export declare const VPLink: typeof import('./dist/client/theme-default/components/VPLink.vue').default
+export declare const VPLinkCard: typeof import('./dist/client/theme-default/components/VPLinkCard.vue').default
 export declare const VPNavBarSearch: typeof import('./dist/client/theme-default/components/VPNavBarSearch.vue').default
 export declare const VPOverview: typeof import('./dist/client/theme-default/components/VPOverview.vue').default
 export declare const VPSocialLink: typeof import('./dist/client/theme-default/components/VPSocialLink.vue').default

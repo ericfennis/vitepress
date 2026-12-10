@@ -6,6 +6,7 @@ import { useEditLink } from '../composables/edit-link'
 import { usePrevNext } from '../composables/prev-next'
 import VPDocFooterLastUpdated from './VPDocFooterLastUpdated.vue'
 import VPLink from './VPLink.vue'
+import VPLinkCard from './VPLinkCard.vue'
 
 const { theme, page, frontmatter } = useData()
 
@@ -23,6 +24,14 @@ const showFooter = computed(
     control.value.prev ||
     control.value.next
 )
+
+const labels = computed(() => {
+  const { prev, next } = theme.value.docFooter ?? {}
+  return {
+    prev: (typeof prev === 'string' && prev) || 'Previous page',
+    next: (typeof next === 'string' && next) || 'Next page'
+  }
+})
 </script>
 
 <template>
@@ -50,34 +59,26 @@ const showFooter = computed(
       <span class="visually-hidden" id="doc-footer-aria-label">Pager</span>
 
       <div class="pager">
-        <VPLink
+        <VPLinkCard
           v-if="control.prev?.link"
           class="pager-link prev"
           :href="control.prev.link"
           :target="control.prev.target"
           :rel="control.prev.rel"
-        >
-          <span
-            class="desc"
-            v-html="theme.docFooter?.prev || 'Previous page'"
-          ></span>
-          <span class="title"><bdi v-html="control.prev.text" /></span>
-        </VPLink>
+          :label="labels.prev"
+          :title="control.prev.text ?? ''"
+        />
       </div>
       <div class="pager">
-        <VPLink
+        <VPLinkCard
           v-if="control.next?.link"
           class="pager-link next"
           :href="control.next.link"
           :target="control.next.target"
           :rel="control.next.rel"
-        >
-          <span
-            class="desc"
-            v-html="theme.docFooter?.next || 'Next page'"
-          ></span>
-          <span class="title"><bdi v-html="control.next.text" /></span>
-        </VPLink>
+          :label="labels.next"
+          :title="control.next.text ?? ''"
+        />
       </div>
     </nav>
   </footer>
@@ -134,39 +135,8 @@ const showFooter = computed(
   }
 }
 
-.pager-link {
-  display: block;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 0.5rem;
-  padding: 0.6875rem 1rem 0.8125rem;
-  width: 100%;
-  height: 100%;
-  transition: border-color 0.25s;
-}
-
-.pager-link:hover {
-  border-color: var(--vp-c-brand-1);
-}
-
 .pager-link.next {
   margin-inline-start: auto;
   text-align: end;
-}
-
-.desc {
-  display: block;
-  line-height: 1.6666667;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
-}
-
-.title {
-  display: block;
-  line-height: 1.4285714;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--vp-c-brand-1);
-  transition: color 0.25s;
 }
 </style>

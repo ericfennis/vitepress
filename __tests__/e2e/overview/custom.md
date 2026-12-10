@@ -10,4 +10,4 @@ const { theme } = useData()
 
 ## Flat
 
-[[overview link="/overview/basics/" depth=1 exclude="/overview/basics/size"]]
+[[overview link="/overview/concepts/" depth=1 exclude="/overview/concepts/deploy"]]
