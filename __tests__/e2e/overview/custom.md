@@ -6,7 +6,7 @@ const { theme } = useData()
 
 # Custom Items
 
-<VPOverview :items="theme.sidebar['/overview/'][1].items" />
+<Overview :items="theme.sidebar['/overview/'][1].items" />
 
 ## Flat
 

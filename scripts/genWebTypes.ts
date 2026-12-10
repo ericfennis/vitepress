@@ -70,7 +70,7 @@ const webTypes = {
           ]
         },
         {
-          name: 'VPOverview',
+          name: 'Overview',
           source: { module: 'vitepress/theme', symbol: 'VPOverview' },
           description:
             'Renders link cards for sidebar items, by default the children of the current page. Available when using the default theme.',

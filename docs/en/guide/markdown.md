@@ -177,7 +177,7 @@ import { useData } from 'vitepress'
 const { theme } = useData()
 </script>
 
-<VPOverview :items="theme.sidebar['/guide/'].items[1]" base="/guide/" />
+<Overview :items="theme.sidebar['/guide/'].items[1]" base="/guide/" />
 
 The items are taken from the [sidebar](../reference/default-theme-sidebar):
 
@@ -203,7 +203,7 @@ The token accepts these attributes:
 
 ### Custom Items
 
-`[[overview]]` is shorthand for the `<VPOverview />` component of the default theme, which is registered globally. Pass `items` to render any part of your config:
+`[[overview]]` is shorthand for the `<Overview />` component of the default theme, which is registered globally like `<Badge>` (and exported as `VPOverview` from `vitepress/theme`). Pass `items` to render any part of your config:
 
 ```md
 <script setup>
@@ -213,10 +213,10 @@ const { theme } = useData()
 </script>
 
 <!-- the "Writing" group of the `/guide/` sidebar -->
-<VPOverview :items="theme.sidebar['/guide/'].items[1]" base="/guide/" />
+<Overview :items="theme.sidebar['/guide/'].items[1]" base="/guide/" />
 ```
 
-`items` accepts an array of sidebar items, a single group (its children are rendered) or a multi-sidebar entry such as `{ base: '/guide/', items: [...] }`. Use `base` to prefix relative links, the same way the sidebar `base` option does. `VPOverview` also takes the same props as the token attributes, and `exclude` accepts an array as well. The syntax can be configured or turned off with the `markdown.overview` option:
+`items` accepts an array of sidebar items, a single group (its children are rendered) or a multi-sidebar entry such as `{ base: '/guide/', items: [...] }`. Use `base` to prefix relative links, the same way the sidebar `base` option does. `Overview` also takes the same props as the token attributes, and `exclude` accepts an array as well. The syntax can be configured or turned off with the `markdown.overview` option:
 
 ```ts
 export default defineConfig({
@@ -228,7 +228,7 @@ export default defineConfig({
 })
 ```
 
-Custom themes that don't extend the default theme can register their own component named `VPOverview`, or set `markdown.overview.component` to the name of a different one.
+Custom themes that don't extend the default theme can register their own component named `Overview`, or set `markdown.overview.component` to the name of a different one.
 
 ## Custom Containers
 

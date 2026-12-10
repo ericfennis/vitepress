@@ -72,10 +72,10 @@ describe('node/markdown/markdown', () => {
 
     test('overview', async () => {
       const src = '# Title\n\n[[overview]]'
-      expect(await render(src)).toContain('<VPOverview />')
+      expect(await render(src)).toContain('<Overview />')
 
       const disabled = await render(src, { overview: false })
-      expect(disabled).not.toContain('<VPOverview')
+      expect(disabled).not.toContain('<Overview')
       expect(disabled).toContain('[[overview]]')
     })
 

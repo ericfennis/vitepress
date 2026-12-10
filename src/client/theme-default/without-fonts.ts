@@ -42,7 +42,7 @@ const theme: Theme = {
   Layout,
   enhanceApp: ({ app }) => {
     app.component('Badge', VPBadge)
-    app.component('VPOverview', VPOverview)
+    app.component('Overview', VPOverview)
   }
 }
 

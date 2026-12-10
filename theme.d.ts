@@ -41,6 +41,6 @@ export declare const VPTeamPageTitle: typeof import('./dist/client/theme-default
 declare module 'vue' {
   interface GlobalComponents {
     Badge: typeof VPBadge
-    VPOverview: typeof VPOverview
+    Overview: typeof VPOverview
   }
 }

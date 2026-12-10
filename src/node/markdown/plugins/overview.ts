@@ -9,9 +9,9 @@ import { escapeHtml } from '../../shared'
 export interface OverviewPluginOptions {
   /**
    * Name of the component the `[[overview]]` token is replaced with. The
-   * default theme registers `VPOverview` globally. Custom themes can register
+   * default theme registers `Overview` globally. Custom themes can register
    * their own component under this name, or use another one.
-   * @default 'VPOverview'
+   * @default 'Overview'
    */
   component?: string
   /**
@@ -47,7 +47,7 @@ export const overviewPlugin = (
   md: MarkdownItAsync,
   options: OverviewPluginOptions = {}
 ) => {
-  const component = options.component || 'VPOverview'
+  const component = options.component || 'Overview'
 
   md.block.ruler.before(
     'paragraph',
