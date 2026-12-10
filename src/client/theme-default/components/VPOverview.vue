@@ -7,7 +7,8 @@ import { useLayout } from '../composables/layout'
 import {
   filterOverviewItems,
   getOverviewItems,
-  resolveSidebarItems
+  resolveSidebarItems,
+  type OverviewItemsInput
 } from '../support/sidebar'
 import VPLink from './VPLink.vue'
 
@@ -15,9 +16,15 @@ type SidebarItem = DefaultTheme.SidebarItem
 
 const props = defineProps<{
   /**
-   * Render exactly these items instead of looking them up in the sidebar.
+   * Render these items instead of looking them up in the sidebar. Accepts an
+   * array of items, a single group (its children are rendered) or a
+   * multi-sidebar entry (`{ base, items }`).
    */
-  items?: SidebarItem[]
+  items?: OverviewItemsInput
+  /**
+   * Base path prepended to the links of `items`, like the sidebar `base`.
+   */
+  base?: string
   /**
    * Use the sidebar item with this link as the root.
    */
@@ -56,7 +63,10 @@ const exclude = computed(() =>
 
 const resolvedItems = computed(() => {
   if (props.items) {
-    return filterOverviewItems(resolveSidebarItems(props.items), exclude.value)
+    return filterOverviewItems(
+      resolveSidebarItems(props.items, props.base),
+      exclude.value
+    )
   }
   return getOverviewItems(sidebar.value, page.value.relativePath, {
     link: props.link,

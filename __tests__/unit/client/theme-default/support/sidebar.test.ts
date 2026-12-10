@@ -291,6 +291,16 @@ describe('client/theme-default/support/sidebar', () => {
       ).toEqual([])
     })
 
+    test('accepts a group, a multi-sidebar entry and a base', () => {
+      const items = [{ text: 'A', link: 'a' }]
+      const expected = [{ text: 'A', link: '/guide/a' }]
+      expect(resolveSidebarItems({ text: 'G', items }, '/guide/')).toEqual(
+        expected
+      )
+      expect(resolveSidebarItems({ base: '/guide/', items })).toEqual(expected)
+      expect(resolveSidebarItems(items, '/guide/')).toEqual(expected)
+    })
+
     test('applies item base to custom items', () => {
       expect(
         resolveSidebarItems([

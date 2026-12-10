@@ -193,11 +193,20 @@ function matchesLink(path: string, link: string): boolean {
   return isActive(path.replace(/^\/+/, ''), '', link, false, true)
 }
 
+export type OverviewItemsInput =
+  SidebarItem[] | SidebarItem | { items: SidebarItem[]; base?: string }
+
 /**
- * Apply each item's `base` to its own and its children's links.
+ * Normalize custom overview items and apply `base` to their links. Accepts an
+ * array of items, a single group (its children are used) or a multi-sidebar
+ * entry (`{ base, items }`), so any part of `theme.sidebar` can be passed.
  */
-export function resolveSidebarItems(items: SidebarItem[]): SidebarItem[] {
-  return addBase(items)
+export function resolveSidebarItems(
+  input: OverviewItemsInput,
+  base?: string
+): SidebarItem[] {
+  if (Array.isArray(input)) return addBase(input, base)
+  return addBase(input.items ?? [], input.base || base)
 }
 
 function addBase(items: SidebarItem[], _base?: string): SidebarItem[] {

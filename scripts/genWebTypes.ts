@@ -79,8 +79,13 @@ const webTypes = {
             {
               name: 'items',
               description:
-                'Sidebar items to render instead of looking them up in the sidebar.',
-              type: 'DefaultTheme.SidebarItem[]'
+                'Sidebar items to render instead of looking them up in the sidebar: an array, a group or a multi-sidebar entry.',
+              type: 'DefaultTheme.SidebarItem[] | DefaultTheme.SidebarItem | { base?: string; items: DefaultTheme.SidebarItem[] }'
+            },
+            {
+              name: 'base',
+              description: 'Base path prepended to the links of `items`.',
+              type: 'string'
             },
             {
               name: 'link',

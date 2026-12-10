@@ -171,11 +171,13 @@ Rendering of the TOC can be configured using the `markdown.toc` option.
 
 **Output**
 
-<VPOverview :items="[
-  { text: 'Getting Started', link: '/guide/getting-started', description: 'Install VitePress and set up a project' },
-  { text: 'Routing', link: '/guide/routing', description: 'How files map to URLs' },
-  { text: 'Deploy', link: '/guide/deploy', description: 'Ship your site to production' }
-]" />
+<script setup>
+import { useData } from 'vitepress'
+
+const { theme } = useData()
+</script>
+
+<VPOverview :items="theme.sidebar['/guide/'].items[1]" base="/guide/" />
 
 The items are taken from the [sidebar](../reference/default-theme-sidebar):
 
@@ -208,10 +210,11 @@ import { useData } from 'vitepress'
 const { theme } = useData()
 </script>
 
-<VPOverview :items="theme.sidebar['/guide/'][1].items" />
+<!-- the "Writing" group of the `/guide/` sidebar -->
+<VPOverview :items="theme.sidebar['/guide/'].items[1]" base="/guide/" />
 ```
 
-`VPOverview` takes the same props as the token attributes, and `exclude` also accepts an array. The syntax can be configured or turned off with the `markdown.overview` option:
+`items` accepts an array of sidebar items, a single group (its children are rendered) or a multi-sidebar entry such as `{ base: '/guide/', items: [...] }`. Use `base` to prefix relative links, the same way the sidebar `base` option does. `VPOverview` also takes the same props as the token attributes, and `exclude` accepts an array as well. The syntax can be configured or turned off with the `markdown.overview` option:
 
 ```ts
 export default defineConfig({

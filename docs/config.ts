@@ -72,11 +72,31 @@ function sidebarGuide(): DefaultTheme.SidebarItem[] {
       text: 'Writing',
       collapsed: false,
       items: [
-        { text: 'Markdown Extensions', link: 'markdown' },
-        { text: 'Asset Handling', link: 'asset-handling' },
-        { text: 'Frontmatter', link: 'frontmatter' },
-        { text: 'Using Vue in Markdown', link: 'using-vue' },
-        { text: 'Internationalization', link: 'i18n' }
+        {
+          text: 'Markdown Extensions',
+          link: 'markdown',
+          description: 'Built-in syntax on top of standard Markdown'
+        },
+        {
+          text: 'Asset Handling',
+          link: 'asset-handling',
+          description: 'Reference images, fonts and other static files'
+        },
+        {
+          text: 'Frontmatter',
+          link: 'frontmatter',
+          description: 'Per-page data and options in YAML'
+        },
+        {
+          text: 'Using Vue in Markdown',
+          link: 'using-vue',
+          description: 'Templates, components and script setup in pages'
+        },
+        {
+          text: 'Internationalization',
+          link: 'i18n',
+          description: 'Serve the site in multiple languages'
+        }
       ]
     },
     {
